@@ -40,6 +40,8 @@ const nextConfig: NextConfig = {
   images: {
     // Bypass Vercel Image Optimization (CPU + transform quota).
     unoptimized: true,
+    // Next still warns when a quality prop is outside this list.
+    qualities: [60, 70, 75, 80],
     remotePatterns: [
       {
         protocol: "https",

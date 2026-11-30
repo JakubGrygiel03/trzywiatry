@@ -1,5 +1,4 @@
 import Image from "next/image";
-import Link from "next/link";
 import { SurfacePageIntro } from "@/components/layout/surface-page";
 import { Container } from "@/components/ui/badge";
 import { SurfaceTile, SurfaceTileBody } from "@/components/ui/surface-tile";
@@ -111,8 +110,8 @@ function HubTile({
   }
 
   return (
-    <Link href={href} className="group block min-w-0">
+    <a href={href} className="group block min-w-0">
       {body}
-    </Link>
+    </a>
   );
 }

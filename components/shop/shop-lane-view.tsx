@@ -53,7 +53,7 @@ export function ShopLaneView({
   }
 
   return (
-    <div className="grid items-start gap-4 lg:grid-cols-[260px_1fr] lg:gap-5">
+    <div data-shop-lane={lane} className="grid items-start gap-4 lg:grid-cols-[260px_1fr] lg:gap-5">
       <CatalogFilters
         priceBounds={model.priceBounds}
         categoryCounts={model.categoryCounts}

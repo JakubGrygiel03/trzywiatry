@@ -3,6 +3,23 @@ import { HomeSection } from "@/components/home/home-section";
 import { Reveal } from "@/components/motion/reveal";
 import { SectionHeading } from "@/components/ui/badge";
 import { defaultPillarsPayload, type PillarsPayload } from "@/lib/cms/home-layout";
+import { isShopLaneEntryHref } from "@/lib/shop-catalog-href";
+import type { ReactNode } from "react";
+
+function PillarLink({ href, className, children }: { href: string; className: string; children: ReactNode }) {
+  if (isShopLaneEntryHref(href)) {
+    return (
+      <a href={href} className={className}>
+        {children}
+      </a>
+    );
+  }
+  return (
+    <Link href={href} className={className}>
+      {children}
+    </Link>
+  );
+}
 
 export function ThreePillars({
   workshopsEnabled,
@@ -23,7 +40,7 @@ export function ThreePillars({
       <div className="grid gap-3 md:grid-cols-3">
         {pillars.map((pillar, index) => (
           <Reveal key={`${pillar.title}-${pillar.href}`} delay={index * 0.03}>
-            <Link
+            <PillarLink
               href={pillar.href}
               className="group relative block overflow-hidden rounded-2xl border border-czarny/10 bg-bialy p-6 transition-colors duration-300 hover:border-czerwony md:p-7"
             >
@@ -33,7 +50,7 @@ export function ThreePillars({
               <span className="mt-5 inline-flex font-heading text-[11px] uppercase tracking-[0.16em] text-czerwony">
                 Zobacz →
               </span>
-            </Link>
+            </PillarLink>
           </Reveal>
         ))}
       </div>

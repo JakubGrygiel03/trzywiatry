@@ -8,12 +8,15 @@ export function PriceFilter({
   initialMin,
   initialMax,
   onCommit,
+  idPrefix = "cena",
 }: {
   floorZl: number;
   ceilZl: number;
   initialMin: number;
   initialMax: number;
   onCommit: (minZl: number, maxZl: number) => void;
+  /** Phone, tablet and desktop each mount a copy. IDs must stay unique. */
+  idPrefix?: string;
 }) {
   const [minZl, setMinZl] = useState(initialMin);
   const [maxZl, setMaxZl] = useState(initialMax);
@@ -97,14 +100,14 @@ export function PriceFilter({
 
       <div className="grid grid-cols-2 gap-2">
         <PriceField
-          id="cena-od"
+          id={`${idPrefix}-od`}
           label="Od"
           value={minZl}
           fallback={floorZl}
           onCommit={(value) => commit(value, maxRef.current)}
         />
         <PriceField
-          id="cena-do"
+          id={`${idPrefix}-do`}
           label="Do"
           value={maxZl}
           fallback={ceilZl}

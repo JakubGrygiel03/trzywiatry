@@ -25,6 +25,7 @@ export function CatalogFilterFields({
   hasActive,
   onClear,
   onPush,
+  idPrefix = "cena",
 }: {
   lane: ShopLaneId;
   capacity: string | null;
@@ -39,6 +40,7 @@ export function CatalogFilterFields({
   hasActive: boolean;
   onClear: () => void;
   onPush: (mutate: (next: URLSearchParams) => void) => void;
+  idPrefix?: string;
 }) {
   function selectDomain(nextDomain: string) {
     onPush((next) => {
@@ -78,6 +80,7 @@ export function CatalogFilterFields({
           ) : null}
         </div>
         <PriceFilter
+          idPrefix={idPrefix}
           floorZl={floorZl}
           ceilZl={ceilZl}
           initialMin={minParam ? Number(minParam) : floorZl}

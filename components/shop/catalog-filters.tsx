@@ -103,7 +103,7 @@ export function CatalogFilters({
             >
               Zmień sklep
             </a>
-            <CatalogFilterFields {...fieldProps} />
+            <CatalogFilterFields {...fieldProps} idPrefix="cena-mobile" />
           </div>
         ) : null}
       </div>
@@ -127,6 +127,7 @@ export function CatalogFilters({
         </summary>
         <div className="border-t border-czarny/8 px-4 py-4">
           <PriceFilter
+            idPrefix="cena-tablet"
             floorZl={fieldProps.floorZl}
             ceilZl={fieldProps.ceilZl}
             initialMin={minParam ? Number(minParam) : fieldProps.floorZl}
@@ -155,7 +156,7 @@ export function CatalogFilters({
             Zmień sklep
           </a>
         </div>
-        <CatalogFilterFields {...fieldProps} />
+        <CatalogFilterFields {...fieldProps} idPrefix="cena-desktop" />
       </aside>
     </>
   );
