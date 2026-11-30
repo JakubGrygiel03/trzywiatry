@@ -1,6 +1,10 @@
 "use client";
 
-import { useLayoutEffect } from "react";
+import { useEffect, useLayoutEffect } from "react";
+
+function queryFromLocation() {
+  return new URLSearchParams(window.location.search).get("q") ?? "";
+}
 
 function applyBlogQuery(raw: string) {
   const q = raw.trim().toLowerCase();
@@ -11,6 +15,11 @@ function applyBlogQuery(raw: string) {
     item.hidden = !show;
     if (show) visible += 1;
   });
+
+  const input = document.getElementById("blog-q");
+  if (input instanceof HTMLInputElement && document.activeElement !== input) {
+    input.value = raw.trim();
+  }
 
   const status = document.getElementById("blog-search-status");
   if (status) {
@@ -28,10 +37,33 @@ function applyBlogQuery(raw: string) {
 /** Filters the server-rendered list in the browser — /blog stays a cached page. */
 export function BlogSearch() {
   useLayoutEffect(() => {
-    const sync = () => applyBlogQuery(new URLSearchParams(window.location.search).get("q") ?? "");
+    const sync = () => applyBlogQuery(queryFromLocation());
     sync();
     window.addEventListener("popstate", sync);
     return () => window.removeEventListener("popstate", sync);
+  }, []);
+
+  useEffect(() => {
+    // The list is filtered in the browser. A Next <Link> to /blog is the same
+    // page, so the menu click updates nothing and the old query stays on screen.
+    function onClick(event: MouseEvent) {
+      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      if (!queryFromLocation()) return;
+      const target = event.target;
+      if (!(target instanceof Element)) return;
+      const anchor = target.closest("a[href]");
+      if (!(anchor instanceof HTMLAnchorElement)) return;
+      if (anchor.target && anchor.target !== "_self") return;
+      const url = new URL(anchor.href);
+      if (url.origin !== window.location.origin || url.pathname !== "/blog" || url.search) return;
+      event.preventDefault();
+      event.stopPropagation();
+      window.history.pushState(null, "", "/blog");
+      applyBlogQuery("");
+    }
+
+    document.addEventListener("click", onClick, true);
+    return () => document.removeEventListener("click", onClick, true);
   }, []);
 
   return (
