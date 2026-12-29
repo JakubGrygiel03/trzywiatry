@@ -366,7 +366,7 @@ export const regulaminSections: LegalSection[] = [
       },
       {
         type: "p",
-        text: "Pliki cookies. Sklep wykorzystuje pliki cookies: niezbędne (do funkcjonowania Sklepu), analityczne (do statystyk, np. Google Analytics), marketingowe (tylko za zgodą Klienta). Klient może zarządzać cookies w ustawieniach przeglądarki lub za pomocą narzędzi dostępnych na stronie Sklepu. Brak zgody na cookies marketingowe nie ogranicza funkcjonalności Sklepu.",
+        text: "Pliki cookies. Sklep wykorzystuje pliki cookies: niezbędne (do funkcjonowania Sklepu), analityczne (do statystyk, tylko po zgodzie), marketingowe (tylko za zgodą Klienta). Klient może zarządzać cookies w ustawieniach przeglądarki lub za pomocą narzędzi dostępnych na stronie Sklepu. Brak zgody na cookies marketingowe nie ogranicza funkcjonalności Sklepu.",
       },
       {
         type: "p",
@@ -526,7 +526,7 @@ export const privacySections: LegalSection[] = [
         type: "ul",
         items: [
           "niezbędne (do funkcjonowania Sklepu),",
-          "analityczne (do statystyk, np. Google Analytics),",
+          "analityczne (do statystyk, tylko po zgodzie),",
           "marketingowe (tylko za zgodą Klienta).",
         ],
       },

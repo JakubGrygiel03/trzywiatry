@@ -77,6 +77,12 @@ export function ContactForm({ intro }: { intro?: string }) {
           </div>
         </div>
         <div className="mt-8 flex flex-col items-center gap-3 text-center">
+          <p className="text-xs text-czarny/60">
+            Jak przetwarzamy dane / Privacy:{" "}
+            <a href="/polityka-prywatnosci" target="_blank" rel="noopener" className="underline">
+              polityka prywatności
+            </a>
+          </p>
           <Button type="submit" disabled={pending} className="min-w-[10rem]">
             {pending ? "Wysyłam… / Sending…" : "Wyślij / Send"}
           </Button>
