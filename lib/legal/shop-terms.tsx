@@ -366,7 +366,7 @@ export const regulaminSections: LegalSection[] = [
       },
       {
         type: "p",
-        text: "Pliki cookies. Sklep wykorzystuje pliki cookies: niezbędne (do funkcjonowania Sklepu), analityczne (do statystyk, tylko po zgodzie), marketingowe (tylko za zgodą Klienta). Klient może zarządzać cookies w ustawieniach przeglądarki lub za pomocą narzędzi dostępnych na stronie Sklepu. Brak zgody na cookies marketingowe nie ogranicza funkcjonalności Sklepu.",
+        text: "Pliki cookies. Sklep używa plików cookies niezbędnych do działania oraz, dopiero po zgodzie Klienta, własnych statystyk. Szczegóły opisuje Polityka prywatności.",
       },
       {
         type: "p",
@@ -440,102 +440,121 @@ export const regulaminSections: LegalSection[] = [
 
 export const privacySections: LegalSection[] = [
   {
-    id: "privacy-admin",
-    title: "Administrator danych",
-    blocks: [
+    "id": "privacy-admin",
+    "title": "Administrator danych",
+    "blocks": [
       {
-        type: "p",
-        text: "Administratorem danych osobowych jest Jędrzej Słomiak z siedzibą pod adresem: Życzliwa 13/4, 80-176 Gdańsk.",
-      },
-    ],
+        "type": "p",
+        "text": "Administratorem danych osobowych jest Jędrzej Słomiak, Życzliwa 13/4, 80-176 Gdańsk. Kontakt w sprawach danych: kontakt@trzywiatry.pl."
+      }
+    ]
   },
   {
-    id: "privacy-cele",
-    title: "Cele przetwarzania danych",
-    blocks: [
+    "id": "privacy-dane",
+    "title": "Jakie dane zbieramy",
+    "blocks": [
       {
-        type: "ul",
-        items: [
-          "realizacja zamówień (art. 6 ust. 1 lit. b RODO),",
-          "obsługa płatności i dostawy (art. 6 ust. 1 lit. b RODO),",
-          "wypełnienie obowiązków księgowych i podatkowych (art. 6 ust. 1 lit. c RODO),",
-          "marketing (tylko za zgodą Klienta – art. 6 ust. 1 lit. a RODO),",
-          "obsługa reklamacji i zwrotów (art. 6 ust. 1 lit. b RODO).",
-        ],
-      },
-    ],
+        "type": "ul",
+        "items": [
+          "zamówienie: imię i nazwisko, e-mail, telefon, adres, dane do wysyłki, wybrany paczkomat, dane do faktury (nazwa firmy, NIP), treść dedykacji i uwagi,",
+          "konto klienta: e-mail, hasło (zapisane w postaci zaszyfrowanego skrótu), dane i historia zamówień,",
+          "zapisy na warsztaty: imię i nazwisko, e-mail, telefon, liczba miejsc,",
+          "formularz kontaktowy: imię, telefon, e-mail i treść wiadomości,",
+          "zapytanie B2B: nazwa firmy, NIP, osoba kontaktowa, e-mail, telefon, ilość i treść zapytania,",
+          "newsletter: adres e-mail i zgoda,",
+          "dane techniczne: adres IP (ochrona przed nadużyciami) i logi serwera."
+        ]
+      }
+    ]
   },
   {
-    id: "privacy-podstawa",
-    title: "Podstawa prawna",
-    blocks: [
+    "id": "privacy-cele",
+    "title": "Po co i na jakiej podstawie",
+    "blocks": [
       {
-        type: "p",
-        text: "Podstawą prawną przetwarzania danych jest art. 6 RODO (zgodnie z celami wymienionymi powyżej).",
+        "type": "ul",
+        "items": [
+          "realizacja zamówień, warsztatów, konta, płatności i dostawy (art. 6 ust. 1 lit. b RODO),",
+          "obowiązki księgowe i podatkowe (art. 6 ust. 1 lit. c RODO),",
+          "newsletter (Twoja zgoda, art. 6 ust. 1 lit. a RODO; możesz ją cofnąć w każdej chwili),",
+          "odpowiedzi na wiadomości, reklamacje, bezpieczeństwo sklepu, własne statystyki i obrona przed roszczeniami (art. 6 ust. 1 lit. f RODO)."
+        ]
       },
-    ],
+      {
+        "type": "p",
+        "text": "Podanie danych jest dobrowolne, ale bez nich nie zrealizujemy zamówienia, zapisu ani odpowiedzi."
+      }
+    ]
   },
   {
-    id: "privacy-odbiorcy",
-    title: "Odbiorcy danych",
-    blocks: [
+    "id": "privacy-odbiorcy",
+    "title": "Odbiorcy danych",
+    "blocks": [
       {
-        type: "ul",
-        items: [
-          "operatorzy płatności (np. Przelewy24),",
-          "firmy kurierskie (np. InPost),",
-          "dostawcy usług IT (np. hosting, oprogramowanie sklepu),",
-          "organy państwowe (np. US, ZUS – jeśli wymagane przepisami prawa).",
-        ],
+        "type": "ul",
+        "items": [
+          "Przelewy24 (obsługa płatności),",
+          "InPost i firmy kurierskie (dostawa),",
+          "Vercel (hosting) i Supabase (baza danych),",
+          "Resend i dostawca poczty (wysyłka wiadomości),",
+          "biuro rachunkowe i organy państwowe, jeśli wymagają tego przepisy."
+        ]
       },
-    ],
+      {
+        "type": "p",
+        "text": "Część dostawców działa także poza Europejskim Obszarem Gospodarczym, np. w USA, na zasadach z RODO, np. na podstawie standardowych klauzul umownych. Mapa paczkomatów pobiera kafelki z OpenStreetMap, który widzi wtedy Twój adres IP. Nie sprzedajemy danych."
+      }
+    ]
   },
   {
-    id: "privacy-okres",
-    title: "Okres przechowywania danych",
-    blocks: [
+    "id": "privacy-okres",
+    "title": "Okres przechowywania danych",
+    "blocks": [
       {
-        type: "p",
-        text: "Dane przechowywane są przez okres wymagany przepisami prawa (np. 5 lat dla celów podatkowych). Dane przetwarzane na podstawie zgody (np. marketing) przechowywane są do czasu wycofania zgody.",
-      },
-    ],
+        "type": "ul",
+        "items": [
+          "dokumenty sprzedaży: 5 lat od końca roku, w którym powstał obowiązek podatkowy,",
+          "konto: do jego usunięcia,",
+          "newsletter: do wycofania zgody,",
+          "wiadomości i zapytania: do zakończenia sprawy, a potem do przedawnienia roszczeń."
+        ]
+      }
+    ]
   },
   {
-    id: "privacy-prawa",
-    title: "Prawa Klienta",
-    blocks: [
+    "id": "privacy-prawa",
+    "title": "Twoje prawa",
+    "blocks": [
       {
-        type: "ul",
-        items: [
-          "dostęp do swoich danych,",
-          "sprostowanie danych,",
-          "usunięcie danych („prawo do bycia zapomnianym”),",
-          "ograniczenie przetwarzania,",
-          "przenoszenie danych,",
-          "wniesienie sprzeciwu (np. wobec marketingu),",
-          "wniesienie skargi do Prezesa UODO (Urząd Ochrony Danych Osobowych).",
-        ],
-      },
-    ],
+        "type": "ul",
+        "items": [
+          "dostęp do danych, sprostowanie i usunięcie,",
+          "ograniczenie przetwarzania i przenoszenie danych,",
+          "sprzeciw wobec przetwarzania opartego na uzasadnionym interesie,",
+          "cofnięcie zgody,",
+          "skarga do Prezesa Urzędu Ochrony Danych Osobowych."
+        ]
+      }
+    ]
   },
   {
-    id: "privacy-cookies",
-    title: "Pliki cookies",
-    blocks: [
+    "id": "privacy-cookies",
+    "title": "Cookies i pamięć przeglądarki",
+    "blocks": [
       {
-        type: "ul",
-        items: [
-          "niezbędne (do funkcjonowania Sklepu),",
-          "analityczne (do statystyk, tylko po zgodzie),",
-          "marketingowe (tylko za zgodą Klienta).",
-        ],
+        "type": "p",
+        "text": "Niezbędne pliki cookies służą do logowania na konto i działania sklepu. Koszyk, ostatnio oglądane produkty i Twój wybór w sprawie statystyk są zapisywane w pamięci przeglądarki."
       },
       {
-        type: "p",
-        text: "Klient może zarządzać cookies w ustawieniach przeglądarki lub za pomocą narzędzi dostępnych na stronie Sklepu. Brak zgody na cookies marketingowe nie ogranicza funkcjonalności Sklepu.",
+        "type": "p",
+        "text": "Własne statystyki (odsłony i działania w sklepie, bez zewnętrznych narzędzi) włączamy dopiero po kliknięciu „Akceptuję”. Nie używamy Google Analytics ani cookies reklamowych. Dane w przeglądarce możesz usunąć w jej ustawieniach."
       },
-    ],
-  },
+      {
+        "type": "p",
+        "text": "Ostatnia aktualizacja: 2 stycznia 2027 r."
+      }
+    ]
+  }
 ];
 
 export function flattenLegalBlocks(blocks: Block[]): string {
